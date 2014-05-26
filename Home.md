@@ -47,7 +47,8 @@
       "id":"UUID，要求必须唯一"
       "from":"发送人JID",
       "to":"接收人JID",
-      "type":"消息类型"
+      "type":"消息类型",
+      "ack":"0 或空是不必响应，1 必须响应"
     },
     "payload":{...}
   }
@@ -61,7 +62,8 @@
       "id":"xxxx"
       "from":"usera@test.com",
       "to":"userb@test.com",
-      "type":"1"
+      "type":1,
+      "ack":1
     },
     "payload":"hello world"
   }
