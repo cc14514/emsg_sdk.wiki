@@ -38,6 +38,36 @@
 <p>随着系统的逐步完善，各种预定义类型会不断补充，每种预定义类型以及消息实例会在《消息实例与类型字典》中给出。</p>
 
 
+### 消息格式样例
+
+<p>每条消息都是由一个 enve 和 payload 组成，其中 enve 表示信封，标识出消息的目的地以及类型，payload 的内容可以是简单的文本信息，也可以是结构化的 json，由收发双方自行定义与解析，服务器只负责按照信封的标注转发信息，具体示例如下：</p>
+<pre><code>
+  {
+    "enve":{
+      "id":"UUID，要求必须唯一"
+      "from":"发送人JID",
+      "to":"接收人JID",
+      "type":"消息类型"
+    },
+    "payload":{...}
+  }
+</code></pre>
+
+<p>假设 usera@test.com 要向 userb@test.com 发送消息 "hello world"，则 usera@test.com 要发送如下消息： </p>
+
+<pre><code>
+  {
+    "enve":{
+      "id":"xxxx"
+      "from":"usera@test.com",
+      "to":"userb@test.com",
+      "type":"1"
+    },
+    "payload":"hello world"
+  }
+</code></pre>
+
+
 
 
 
