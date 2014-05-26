@@ -40,16 +40,17 @@
 
 ### 消息格式样例
 
-<p>每条消息都是由一个 enve 和 payload 组成，其中 enve 表示信封，标识出消息的目的地以及类型，payload 的内容可以是简单的文本信息，也可以是结构化的 json，由收发双方自行定义与解析，服务器只负责按照信封的标注转发信息，具体示例如下：</p>
+<p>每条消息都是由一个 envelope 和 payload 组成，其中 envelope 表示信封，标识出消息的目的地以及类型，payload 的内容可以是简单的文本信息，也可以是结构化的 json，由收发双方自行定义与解析，服务器只负责按照信封的标注转发信息，具体示例如下：</p>
 <pre><code>
   {
-    "enve":{
+    "envelope":{
       "id":"UUID，要求必须唯一"
       "from":"发送人JID",
       "to":"接收人JID",
       "type":"消息类型",
       "ack":"0 或空是不必响应，1 必须响应"
     },
+    "vsn":"消息版本(预留属性)",
     "payload":{...}
   }
 </code></pre>
@@ -58,13 +59,14 @@
 
 <pre><code>
   {
-    "enve":{
+    "envelope":{
       "id":"xxxx"
       "from":"usera@test.com",
       "to":"userb@test.com",
       "type":1,
       "ack":1
     },
+    "vsn":"0.0.1",
     "payload":"hello world"
   }
 </code></pre>
