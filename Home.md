@@ -56,6 +56,8 @@
     "vsn":"消息版本(预留属性)",
     "payload":{...}
   }
+  
+其中 payload 属性为一个 key-value 对象，其中属性名由收发双方自行定义
 </code></pre>
 
 <p>假设 usera@test.com 要向 userb@test.com 发送消息 "hello world"，则 usera@test.com 要发送如下消息： </p>
