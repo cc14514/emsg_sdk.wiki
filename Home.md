@@ -50,7 +50,7 @@
       "type":"int型，含义是 消息类型",
       "ack":"int型，0 或空是不必响应，1 必须响应",
       "ct":"13位时间戳，由服务器来补充此值",
-      "inner_token":"只有当 type=0 时，即 opensession 时，才会使用此属性",
+      "pwd":"只有当 type=0 时，即 opensession 时，才会使用此属性",
       "gid":"群ID，只在 type=2 时会用到此属性"
     },
     "vsn":"消息版本(预留属性)",
