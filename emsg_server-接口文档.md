@@ -115,7 +115,7 @@
 {
   "sn": "9966554",
   "service": "group_message",
-  "method": "getuserlist",
+  "method": "get_user_list",
   "params": {
     "gid":"群ID"
   }
@@ -135,3 +135,65 @@
 }
 </code></pre>
 
+
+
+**功能接口定义**
+
+**1 获取TOKEN **
+<p>如果用户开启认证功能，则需要通过此接口获取可以认证的TOKEN；</p>
+<p>使用案例：参见认证服务时序图</p>
+<pre><code>
+输入参数：其中 params 中的 domain 表示请求登录的域，licence 是注册这个域时，由系统产生的，可以在后台得到；
+{
+  "sn": "9966554",
+  "service": "emsg_auth",
+  "method": "get_token",
+  "params": {
+    "domain":"xxx.com",
+    "licence":"是注册这个域时，由系统产生的，可以在后台得到"
+  }
+}
+输出参数：
+成功：entity 是一个 token 值，客户端使用jid 和此 token 可以完成认证登录
+{
+  "sn":"9966554",
+  "success":"true",
+  "entity":"xxx"
+}
+失败：
+{
+  "sn":"9966554",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
+
+**2 重新加载群成员 **
+<p>通过此接口可以控制emsg_server来刷新群成员列表缓存</p>
+<p>使用案例：当群成员发生变化时，比如增加或删除成员，此时调用此接口来命令emsg_server同步群成员缓存。</p>
+<pre><code>
+输入参数：gid 为群ID
+{
+  "sn": "9966554",
+  "service": "group_message",
+  "method": "reload",
+  "params": {
+    "domain":"群所在域",
+    "licence":"是注册这个域时，由系统产生的，可以在后台得到",
+    "gid":"群ID"
+  }
+}
+输出参数：
+成功：
+{
+  "sn":"9966554",
+  "success":"true",
+  "entity":"ok"
+}
+失败：
+{
+  "sn":"9966554",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
