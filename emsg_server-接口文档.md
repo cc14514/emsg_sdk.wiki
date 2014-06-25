@@ -114,7 +114,7 @@
 输入参数：其中 params 参数为离线时的数据包，需要后台解析后做相关处理；
 {
   "sn": "9966554",
-  "service": "group_message",
+  "service": "emsg_group",
   "method": "get_user_list",
   "params": {
     "gid":"群ID"
@@ -139,18 +139,19 @@
 
 **功能接口定义**
 
-**1 获取TOKEN**
-<p>如果用户开启认证功能，则需要通过此接口获取可以认证的TOKEN；</p>
-<p>使用案例：参见认证服务时序图</p>
+**1 向emsg_server写入一个TOKEN**
+<p>如果用户开启认证功能，则需要通过此接口写入可以认证的TOKEN，</p>
+<p>之后客户端用 JID+此TOKEN 做 open_session 操作完成登录认证</p>
 <pre><code>
-输入参数：其中 params 中的 domain 表示请求登录的域，licence 是注册这个域时，由系统产生的，可以在后台得到；
+输入参数：其中 params 中的 domain 表示请求登录的域，license 是注册这个域时，由系统产生的，可以在后台得到；
 {
   "sn": "9966554",
   "service": "emsg_auth",
-  "method": "get_token",
+  "method": "put_token",
   "params": {
     "domain":"xxx.com",
-    "licence":"是注册这个域时，由系统产生的，可以在后台得到"
+    "license":"是注册这个域时，由系统产生的，可以在后台得到",
+    "token":"一个token，要求在同一个域内的token不能重复"
   }
 }
 输出参数：
@@ -175,11 +176,11 @@
 输入参数：gid 为群ID
 {
   "sn": "9966554",
-  "service": "group_message",
+  "service": "emsg_group",
   "method": "reload",
   "params": {
     "domain":"群所在域",
-    "licence":"是注册这个域时，由系统产生的，可以在后台得到",
+    "license":"是注册这个域时，由系统产生的，可以在后台得到",
     "gid":"群ID"
   }
 }
