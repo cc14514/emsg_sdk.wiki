@@ -116,7 +116,7 @@
 {
   "sn": "789456123",
   "service": "emsg_auth",
-  "method": "check_token",
+  "method": "auth",
   "params": {
     "uid":"xxx",
     "token":"需要认证的身份证明"
