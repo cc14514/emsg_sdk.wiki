@@ -139,6 +139,7 @@
 
 **功能接口定义**
 
+<!-- 
 **1 向emsg_server写入一个TOKEN**
 <p>如果用户开启认证功能，则需要通过此接口写入可以认证的TOKEN，</p>
 <p>之后客户端用 JID+此TOKEN 做 open_session 操作完成登录认证</p>
@@ -168,8 +169,9 @@
   "entity":reason/exception
 }
 </code></pre>
+-->
 
-**2 重新加载群成员**
+**1 重新加载群成员**
 <p>通过此接口可以控制emsg_server来刷新群成员列表缓存</p>
 <p>使用案例：当群成员发生变化时，比如增加或删除成员，此时调用此接口来命令emsg_server同步群成员缓存。</p>
 <pre><code>
