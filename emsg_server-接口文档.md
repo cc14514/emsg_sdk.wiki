@@ -40,33 +40,7 @@
 
 **回调接口定义**
 
-<!-- 
-**1 认证回调**
-<p>使用场景参见认证的时序图</p>
-<pre><code>
-输入参数：其中 params 参数为离线时的数据包，需要后台解析后做相关处理；
-{
-  "sn": "789456123",
-  "service": "emsg_auth",
-  "method": "check_token",
-  "params": {
-    "token":"需要认证的身份证明"
-  }
-}
-输出参数：
-成功：
-{
-  "sn":"789456123",
-  "success":"true"
-}
-失败：
-{
-  "sn":"789456123",
-  "success":"false",
-  "entity":reason/exception
-}
-</code></pre>
--->
+
 
 **1 离线消息回调**
 <p>消息接收人与服务器断开连接时，视为离线状态，此消息以回调的方式返回给接入方；</p>
@@ -135,6 +109,32 @@
 }
 </code></pre>
 
+**3 认证回调**
+<p>使用场景参见认证的时序图</p>
+<pre><code>
+输入参数：其中 params 参数为离线时的数据包，需要后台解析后做相关处理；
+{
+  "sn": "789456123",
+  "service": "emsg_auth",
+  "method": "check_token",
+  "params": {
+    "uid":"xxx",
+    "token":"需要认证的身份证明"
+  }
+}
+输出参数：
+成功：
+{
+  "sn":"789456123",
+  "success":"true"
+}
+失败：
+{
+  "sn":"789456123",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
 
 
 **功能接口定义**
