@@ -200,3 +200,38 @@
   "entity":reason/exception
 }
 </code></pre>
+
+
+**2 禁言用户**
+<p>通过此接口可以使某个域的用户在规定时间内，禁止发言；</p>
+<p>使用案例：想要让 test.com 域的 usera 和 userb 用户 5 分钟内禁止发言时，可以使用此接口。</p>
+<pre><code>
+输入参数：uid_list 为 要被禁言的用户ID列表； minute 参数为 int 型值，单位分钟；
+{
+  "sn":"121212",
+  "service":"emsg_session",
+  "method":"shutup",
+  "params":{
+    "domain":"test.com",
+    "license":"123456",
+    "uid_list":["usera","userb"],
+    "minute":1
+  }
+}
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":"true",
+  "entity":"ok"
+}
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
+
+
+
