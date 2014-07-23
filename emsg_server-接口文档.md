@@ -235,3 +235,100 @@
 
 
 
+
+**3 黑名单--添加**
+<p>通过此接口可以添加黑名单，以便阻止 from 向 to 发送消息</p>
+<p>使用案例：userb 想要阻止 usera 向其发言时，调用此接口，假设用户在域 test.com 上 </p>
+<pre><code>
+输入参数：以下输入的意思是，将 from 对应的用户加入到 to 对应的用户的 黑名单 中；
+{
+  "sn":"121212",
+  "service":"emsg_black_list",
+  "method":"append",
+  "params":{
+    "domain":"test.com",
+    "license":"123456",
+    "from":"usera@test.com",
+    "to":"userb@test.com"
+  }
+}
+
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":"true",
+  "entity":"ok"
+}
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
+
+**4 黑名单--移除**
+<p>通过此接口可以添加黑名单，以便阻止 from 向 to 发送消息</p>
+<p>使用案例：usera 在 userb 的黑名单中，userb 想要允许 usera 向其发言时，调用此接口，假设用户在域 test.com 上 </p>
+<pre><code>
+{
+  "sn":"121212",
+  "service":"emsg_black_list",
+  "method":"remove",
+  "params":{
+    "domain":"test.com",
+    "license":"123456",
+    "from":"usera@test.com",
+    "to":"userb@test.com"
+  }
+}
+
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":"true",
+  "entity":"ok"
+}
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
+
+**5 黑名单--获取**
+<p>通过此接口可以添加黑名单，以便阻止 from 向 to 发送消息</p>
+<p>使用案例：userb 想要查看自己的黑名单列表，假设用户在域 test.com 上 </p>
+<pre><code>
+{
+  "sn":"121212",
+  "service":"emsg_black_list",
+  "method":"fetch",
+  "params":{
+    "domain":"test.com",
+    "license":"123456",
+    "to":"userb@test.com"
+  }
+}
+
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":true,
+  "entity":[
+    {"jid":"usera@test.com","ct":"2014-07-23T18:48:02.583606+08:00"},
+    ...
+  ]
+}
+
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
