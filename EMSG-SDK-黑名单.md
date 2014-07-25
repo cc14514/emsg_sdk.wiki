@@ -40,8 +40,11 @@
 <pre>
 BlackList blackList = new BlackList();
 List<Map<String,String>> list = blackList.fetch("userb@test.com", "123123");
-对黑名单中的
-
+// 对黑名单进行遍历
+for (Map<String, String> map: list) {
+	String jid = map.get("jid");
+	...
+}
 </pre>
 
 ### 黑名单--添加
