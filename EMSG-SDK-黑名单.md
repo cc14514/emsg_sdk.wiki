@@ -39,7 +39,7 @@
 
 <pre>
 BlackList blackList = new BlackList();
-List<Map<String,String>> list = blackList.fetch("userb@test.com", "123123");
+List&lt;Map&lt;String,String>> list = blackList.fetch("userb@test.com", "123123");
 // 对黑名单进行遍历
 for (Map<String, String> map: list) {
 	String jid = map.get("jid");
@@ -83,6 +83,12 @@ for (Map<String, String> map: list) {
   "entity":reason/exception
 }
 </code></pre>
+示例代码：
+
+<pre>
+BlackList blackList = new BlackList();
+blackList.append("usera@test.com", "userb@test.com", "123123");
+</pre>
 
 ### 黑名单--移除
 <p>通过此接口可以添加黑名单，以便阻止 from 向 to 发送消息</p>
@@ -118,3 +124,10 @@ for (Map<String, String> map: list) {
   "entity":reason/exception
 }
 </code></pre>
+
+示例代码：
+
+<pre>
+BlackList blackList = new BlackList();
+blackList.remove("usera@test.com", "userb@test.com", "123123");
+</pre>
