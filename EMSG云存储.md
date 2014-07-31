@@ -91,3 +91,29 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 	
 </pre>
 
+### EMSG云存储：图片缩略图
+可以在下载链接中添加所需要的图片尺寸等信息，参照[图片处理](http://developer.qiniu.com/docs/v6/api/reference/fop/image/)：
+<pre>
+	String ACCESS_KEY = "eau6doiUgYfcnZiqzWl_xs6amhn5VZ5jC4IPpDwd";
+	String SECRET_KEY = "QsSEMBIDMMv3SlVtIrZzLCIDQKjB5N71FdLX8Lwj";
+	String key = "11137_1280x圣诞节.jpg";
+	String thumbNail = "imageView/2/w/203/h/203";
+	long expire = System.currentTimeMillis()/1000 + 24*60*60;
+	String host = "http://bucket.qiniudn.com/";
+	String encodedKey = URLEncoder.encode(key, "utf-8");
+	String url = host + encodedKey + "?" + thumbNail + "&e=" + expire;
+		
+        byte[] keyBytes = SECRET_KEY.getBytes();           
+        SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
+
+        Mac mac = Mac.getInstance("HmacSHA1");
+        mac.init(signingKey);
+        byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
+        EncodeUtils.urlsafeEncodeString(rawHmac);
+        String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
+        
+        String downloadToken = ACCESS_KEY + ":" + encodedSign;
+        String downloadUrl = url + "&token=" + downloadToken;
+</pre>
+
+
