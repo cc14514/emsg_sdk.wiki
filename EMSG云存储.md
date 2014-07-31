@@ -18,7 +18,6 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 参照：[安全机制](http://developer.qiniu.com/docs/v6/api/overview/security.html)
 
 客户端上传文件-Android：
-
 <pre>
 	final String key = UUID.randomUUID().toString()；
 	PutExtra extra = new PutExtra();
@@ -40,7 +39,7 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 </pre>
 
 ### EMSG云存储：下载
-生成下载token（参照[下载凭证](http://developer.qiniu.com/docs/v6/api/reference/security/download-token.html)）：
+生成下载链接（参照[下载凭证](http://developer.qiniu.com/docs/v6/api/reference/security/download-token.html)）：
 <pre>
 	String ACCESS_KEY = "eau6doiUgYfcnZiqzWl_xs6amhn5VZ5jC4IPpDwd";
 	String SECRET_KEY = "QsSEMBIDMMv3SlVtIrZzLCIDQKjB5N71FdLX8Lwj";
@@ -60,17 +59,22 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
         String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
         
         String downloadToken = ACCESS_KEY + ":" + encodedSign;
+        String downloadUrl = url + "&token=" + downloadToken;
 </pre>
 _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不应在不受信任的环境中进行。开发者绝不能将密钥包含在分发给最终用户的程序中，无论是包含在配置文件中还是二进制文件中都会带来非常大的密钥泄漏风险。所以凭证的生成必须在服务端然后发给客户端用。_
 参照：[安全机制](http://developer.qiniu.com/docs/v6/api/overview/security.html)
 
-客户端下载文件-Android：
+文件下载的方式可以考虑方式：
+客户端上传key，服务端生成下载凭证并组装成http链接，然后重定向到此链接，可以使用很短的过期时间，客户端http组件自动重定向到文件的下载地址并开始下载。
 
+客户端下载文件-Android：
 <pre>
+	String key = "11137_1280x圣诞节.jpg";
 	DefaultHttpClient client = new DefaultHttpClient();
-	HttpGet get = new HttpGet("http://222.128.11.38/emsg_manager/static/index.jsp");
+	HttpGet get = new HttpGet("http://222.128.11.38/emsg_manager/static/index.jsp?key=" + encodedKey);
 
 	try {
+		String encodedKey = URLEncoder.encode(key, "utf-8");
 		HttpResponse response = client.execute(get);
 		int code = response.getStatusLine().getStatusCode();
 		InputStream is = response.getEntity().getContent();
