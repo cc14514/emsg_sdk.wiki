@@ -1,8 +1,8 @@
-上传
+### EMSG云存储：上传
 
 上传策略：参照[上传策略](http://developer.qiniu.com/docs/v6/api/reference/security/put-policy.html)
 
-生成上传token：
+生成上传token（参照[上传凭证](http://developer.qiniu.com/docs/v6/api/reference/security/upload-token.html)）：
 
 <pre>
 	String ACCESS_KEY = "eau6doiUgYfcnZiqzWl_xs6amhn5VZ5jC4IPpDwd";
@@ -37,3 +37,27 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 		}
 	});
 </pre>
+
+### EMSG云存储：下载
+生成下载token（参照[下载凭证](http://developer.qiniu.com/docs/v6/api/reference/security/download-token.html)）：
+<pre>
+	String ACCESS_KEY = "eau6doiUgYfcnZiqzWl_xs6amhn5VZ5jC4IPpDwd";
+	String SECRET_KEY = "QsSEMBIDMMv3SlVtIrZzLCIDQKjB5N71FdLX8Lwj";
+	String key = "11137_1280x圣诞节.jpg";
+	long expire = System.currentTimeMillis()/1000 + 24*60*60;
+	String host = "http://lanzise.qiniudn.com/";
+	String encodedKey = URLEncoder.encode(key, "utf-8");
+	String url = host + encodedKey + "?" + "e=" + expire;
+		
+        byte[] keyBytes = SECRET_KEY.getBytes();           
+        SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
+
+        Mac mac = Mac.getInstance("HmacSHA1");
+        mac.init(signingKey);
+        byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
+        EncodeUtils.urlsafeEncodeString(rawHmac);
+        String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
+        
+        String downloadToken = ACCESS_KEY + ":" + encodedSign;
+</pre>
+
