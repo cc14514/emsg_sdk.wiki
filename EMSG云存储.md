@@ -1,6 +1,7 @@
 ### EMSG云存储：上传
 
-上传策略：参照[上传策略](http://developer.qiniu.com/docs/v6/api/reference/security/put-policy.html)
+上传策略：上传策略是资源上传时附带的一组配置设定。通过这组配置信息，七牛云存储可以了解用户上传的需求：它将上传什么资源，上传到哪个空间，上传结果是回调通知还是使用重定向跳转，是否需要设置反馈信息的内容，以及授权上传的截止时间等等。
+参照[上传策略](http://developer.qiniu.com/docs/v6/api/reference/security/put-policy.html)
 
 生成上传token（参照[上传凭证](http://developer.qiniu.com/docs/v6/api/reference/security/upload-token.html)）：
 
