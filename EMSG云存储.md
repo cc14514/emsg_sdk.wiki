@@ -49,17 +49,17 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 	String encodedKey = URLEncoder.encode(key, "utf-8");
 	String url = host + encodedKey + "?" + "e=" + expire;
 		
-        byte[] keyBytes = SECRET_KEY.getBytes();           
-        SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
+	byte[] keyBytes = SECRET_KEY.getBytes();           
+	SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
 
-        Mac mac = Mac.getInstance("HmacSHA1");
-        mac.init(signingKey);
-        byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
-        EncodeUtils.urlsafeEncodeString(rawHmac);
-        String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
-        
-        String downloadToken = ACCESS_KEY + ":" + encodedSign;
-        String downloadUrl = url + "&token=" + downloadToken;
+	Mac mac = Mac.getInstance("HmacSHA1");
+	mac.init(signingKey);
+	byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
+	EncodeUtils.urlsafeEncodeString(rawHmac);
+	String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
+	
+	String downloadToken = ACCESS_KEY + ":" + encodedSign;
+	String downloadUrl = url + "&token=" + downloadToken;
 </pre>
 _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不应在不受信任的环境中进行。开发者绝不能将密钥包含在分发给最终用户的程序中，无论是包含在配置文件中还是二进制文件中都会带来非常大的密钥泄漏风险。所以凭证的生成必须在服务端然后发给客户端用。_
 参照：[安全机制](http://developer.qiniu.com/docs/v6/api/overview/security.html)
@@ -87,8 +87,7 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 		}
 		fos.close();
 	} catch (IOException e) {
-	}
-	
+	}	
 </pre>
 
 ### EMSG云存储：图片缩略图
@@ -103,17 +102,16 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 	String encodedKey = URLEncoder.encode(key, "utf-8");
 	String url = host + encodedKey + "?" + thumbNail + "&e=" + expire;
 		
-        byte[] keyBytes = SECRET_KEY.getBytes();           
-        SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
+	byte[] keyBytes = SECRET_KEY.getBytes();           
+	SecretKeySpec signingKey = new SecretKeySpec(keyBytes, "HmacSHA1");
 
-        Mac mac = Mac.getInstance("HmacSHA1");
-        mac.init(signingKey);
-        byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
-        EncodeUtils.urlsafeEncodeString(rawHmac);
-        String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
-        
-        String downloadToken = ACCESS_KEY + ":" + encodedSign;
-        String downloadUrl = url + "&token=" + downloadToken;
+	Mac mac = Mac.getInstance("HmacSHA1");
+	mac.init(signingKey);
+	byte[] rawHmac = mac.doFinal(url.getBytes("utf-8"));
+	EncodeUtils.urlsafeEncodeString(rawHmac);
+	String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
+	
+	String downloadToken = ACCESS_KEY + ":" + encodedSign;
+	String downloadUrl = url + "&token=" + downloadToken;
 </pre>
-
 
