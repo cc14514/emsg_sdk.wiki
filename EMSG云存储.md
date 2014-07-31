@@ -19,7 +19,7 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 客户端上传文件-Android：
 
 <pre>
-	final String key = UUID.randomUUID().toString() + "/" + file.getName(); // 自动生成key
+	final String key = UUID.randomUUID().toString()；
 	PutExtra extra = new PutExtra();
 	extra.params = new HashMap<String, String>();
 	IO.putFile(uptoken, key, file, extra, new JSONObjectRet() {
