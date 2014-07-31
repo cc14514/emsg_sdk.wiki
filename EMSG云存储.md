@@ -9,11 +9,11 @@
 	String SECRET_KEY = "QsSEMBIDMMv3SlVtIrZzLCIDQKjB5N71FdLX8Lwj";
 	Mac mac = new Mac(ACCESS_KEY, SECRET_KEY);
 	// 请确保该bucket已经存在
-	String bucketName = "lanzise";
+	String bucketName = "bucket";
 	PutPolicy putPolicy = new PutPolicy(bucketName);
 	String uptoken = putPolicy.token(mac);
 </pre>
-_注意：因为凭证的生成需要用到SecretKey，因此该生成动作不应在不受信任的环境中进行。开发者绝不能将密钥包含在分发给最终用户的程序中，无论是包含在配置文件中还是二进制文件中都会带来非常大的密钥泄漏风险。建议在服务端生成发给客户端用。_
+_注意：因为凭证的生成需要用到SecretKey，因此该生成动作不应在不受信任的环境中进行。开发者绝不能将密钥包含在分发给最终用户的程序中，无论是包含在配置文件中还是二进制文件中都会带来非常大的密钥泄漏风险。所以凭证的生成必须在服务端然后发给客户端用。_
 参照：[安全机制](http://developer.qiniu.com/docs/v6/api/overview/security.html)
 
 客户端上传文件-Android：
@@ -45,7 +45,7 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
 	String SECRET_KEY = "QsSEMBIDMMv3SlVtIrZzLCIDQKjB5N71FdLX8Lwj";
 	String key = "11137_1280x圣诞节.jpg";
 	long expire = System.currentTimeMillis()/1000 + 24*60*60;
-	String host = "http://lanzise.qiniudn.com/";
+	String host = "http://bucket.qiniudn.com/";
 	String encodedKey = URLEncoder.encode(key, "utf-8");
 	String url = host + encodedKey + "?" + "e=" + expire;
 		
@@ -59,5 +59,30 @@ _注意：因为凭证的生成需要用到SecretKey，因此该生成动作不�
         String encodedSign = EncodeUtils.urlsafeEncodeString(rawHmac);
         
         String downloadToken = ACCESS_KEY + ":" + encodedSign;
+</pre>
+_注意：因为凭证的生成需要用到SecretKey，因此该生成动作不应在不受信任的环境中进行。开发者绝不能将密钥包含在分发给最终用户的程序中，无论是包含在配置文件中还是二进制文件中都会带来非常大的密钥泄漏风险。所以凭证的生成必须在服务端然后发给客户端用。_
+参照：[安全机制](http://developer.qiniu.com/docs/v6/api/overview/security.html)
+
+客户端下载文件-Android：
+
+<pre>
+	DefaultHttpClient client = new DefaultHttpClient();
+	HttpGet get = new HttpGet("http://222.128.11.38/emsg_manager/static/index.jsp");
+
+	try {
+		HttpResponse response = client.execute(get);
+		int code = response.getStatusLine().getStatusCode();
+		InputStream is = response.getEntity().getContent();
+		String filename = android.os.Environment.getExternalStorageDirectory()+"/1."+getExt(response);
+		
+		FileOutputStream fos = new FileOutputStream(filename);
+		int ch = 0;
+		while ((ch = is.read()) != -1) {
+			fos.write(ch);
+		}
+		fos.close();
+	} catch (IOException e) {
+	}
+	
 </pre>
 
