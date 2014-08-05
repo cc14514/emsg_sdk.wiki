@@ -15,7 +15,10 @@
 </pre>
 
 部署
-将文件拷贝到/app/kettle
+拷贝文件到/app/kettle
+stat_session_sample.kjb
+stat_session_sample.ktr
+
 创建文件～/.kettle/kettle.properties
 内容如下：
 <pre>
@@ -39,3 +42,9 @@ emsg_server.url=http://192.168.1.11:4280
 emsg.message.getTotalCount={"sn":"${sn}","service":"emsg_status","method":"get_total_count","params":{}}
 
 </pre>
+
+运行
+<pre>
+# nohup $KETTLE_HOME/kitchen.sh /file /app/kettle/stat_session_sample.kjb &
+</pre>
+
