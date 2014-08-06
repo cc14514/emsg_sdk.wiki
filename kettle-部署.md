@@ -7,12 +7,6 @@
 <pre>
 # unzip pdi-ce-5.1.0.0-752.zip -d /app
 </pre>
-设置环境变量
-<pre>
-# echo >> /etc/profile
-# echo KETTLE_HOME=/app/data_integration >> /etc/profile
-# source /etc/profile
-</pre>
 
 部署
 拷贝文件到/app/kettle
@@ -47,6 +41,6 @@ emsg.message.getTotalCount={"sn":"${sn}","service":"emsg_status","method":"get_t
 
 运行
 <pre>
-# nohup $KETTLE_HOME/kitchen.sh /file /app/kettle/stat_session_sample.kjb &
+# nohup /app/data-integration/kitchen.sh /file /app/kettle/stat_session_sample.kjb > /app/kettle/stat_session_sample.log 2>&1 &
 </pre>
 
