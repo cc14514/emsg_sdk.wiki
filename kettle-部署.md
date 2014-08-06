@@ -10,7 +10,7 @@
 设置环境变量
 <pre>
 # echo >> /etc/profile
-# echo ECHO_HOME=/app/data_integration >> /etc/profile
+# echo KETTLE_HOME=/app/data_integration >> /etc/profile
 # source /etc/profile
 </pre>
 
