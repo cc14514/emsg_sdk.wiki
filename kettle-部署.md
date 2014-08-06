@@ -16,8 +16,10 @@
 
 部署
 拷贝文件到/app/kettle
+<pre>
 stat_session_sample.kjb
 stat_session_sample.ktr
+</pre>
 
 创建文件～/.kettle/kettle.properties
 内容如下：
