@@ -390,4 +390,26 @@
 
 
 ### THRIFT接口协议说明
-
+<p>通过此接口可以向任何用户发送系统</p>
+<p>使用案例：可以用于发送系统消息 </p>
+<code>
+调用thrift的send_process方法:
+send_process(license, sn, packet)
+其中:
+license: 消息对应域的许可
+sn: 消息流水号
+packet: emsg标准消息
+  {
+    "envelope":{
+      "id":"UUID，要求必须唯一"
+      "from":"发送人JID",
+      "to":"接收人JID",
+      "type":"int型，含义是 消息类型",
+      "ack":"int型，0 或空是不必响应，1 必须响应",
+      "ct":"13位时间戳，由服务器来补充此值",
+      "pwd":"只有当 type=0 时，即 opensession 时，才会使用此属性",
+      "gid":"群ID，只在 type=2 时会用到此属性"
+    },
+    "vsn":"消息版本(预留属性)",
+    "payload":{...}
+  }
