@@ -388,7 +388,50 @@
 }
 </code></pre>
 
-**7 THRIFT接口协议说明：**
+**7 重新加载配置**
+<p>通过此接口可以在配置项改变后,重新加载</p>
+<pre><code>
+注意：输入参数中，是两种认证方式，如果都传则以 domain+license 方式优先，
+在 app端调用时，只传pwd即可完成认证，在用户后台调用时，
+需要提供 to 属性的用户对应的域，以及域对应的 license 完成认证
+{
+  "sn":"121212",
+  "service":"emsg_config_domain",
+  "method":"load_domains",
+  "params":{[
+    "google.com",
+    "baidu.com"
+  ]}
+}
+
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":true,
+  "entity":{
+    "result":[{
+      "domain":"baidu.com",
+      "total_count":0
+    },{
+    "result":[{
+      "domain":"google.com",
+      "total_count":0
+    }
+    ]
+
+  }
+}
+
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
+
+**8 THRIFT接口协议说明：**
 <p>通过此接口可以向任何用户发送系统</p>
 <p>使用案例：可以用于发送系统消息 </p>
 <pre>
