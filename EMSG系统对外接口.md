@@ -409,17 +409,7 @@
 {
   "sn":"121212",
   "success":true,
-  "entity":{
-    "result":[{
-      "domain":"baidu.com",
-      "total_count":0
-    },{
-    "result":[{
-      "domain":"google.com",
-      "total_count":0
-    }
-    ]
-
+  "entity":"ok"
   }
 }
 
