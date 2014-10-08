@@ -392,6 +392,7 @@
 ### THRIFT接口协议说明
 <p>通过此接口可以向任何用户发送系统</p>
 <p>使用案例：可以用于发送系统消息 </p>
+<pre>
 <code>
 调用thrift的send_process方法:
 send_process(license, sn, packet)
@@ -413,3 +414,6 @@ packet: emsg标准消息
     "vsn":"消息版本(预留属性)",
     "payload":{...}
   }
+
+</code>
+</pre>
