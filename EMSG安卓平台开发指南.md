@@ -262,3 +262,28 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 <pre>
 同下载图片
 </pre>
+
+### 接收离线消息
+<pre>
+/** emsg服务消息监听器 */
+public class MyPacketListener implements PacketListener<DefPayload> {
+    ......
+
+    /**
+     * 此方法接收离线消息，为一个列表
+     */
+    @Override
+    public void offlinePacket(List<IPacket<DefPayload>> packets) {
+        try {
+            for (IPacket<DefPayload> packet : packets) {
+                // TODO: 处理离线消息
+            }
+        } catch (Exception e) {
+            Log.e(tag, "offline message: " + e.getMessage());
+        }
+    }
+
+    ......
+｝
+
+</pre>
