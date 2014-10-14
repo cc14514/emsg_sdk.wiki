@@ -234,3 +234,32 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 </pre>
 
 ### 下载图片
+<pre>
+
+    使用DownloadTask.download方法
+    /**
+     * @param key       文件链接
+     * @param filename  文件名
+     * @param thumbnail 是否缩略图
+     * @param callback  下载回调函数
+     */
+    void download(String key, final String filename, boolean thumbnail, DownloadTaskCallback callback);
+
+    示例:
+    String key = packet.getPayload().getContent();
+    new DownloadTask().download(key, filename, true, new DownloadTaskCallback() {
+        /**
+         * 下载成功后调用
+         */
+        public void onSuccess(String filename) {
+            // 下载成功,更新UI
+        }
+                     
+        /**
+         * 下载失败后调用
+         */
+        public void onFailure() {
+            // 下载失败
+        }
+    });
+</pre>
