@@ -213,9 +213,10 @@ public class MyPacketListener implements PacketListener<DefPayload> {
         public void processPacket(IPacket<DefPayload> packet) {
             Map<String, String> attrs = packet.getPayload().getAttrs();
             if (attrs != null) {
-                if ("image".equals(attrs.get("Content-type") {
+                String contentType = attrs.get("Content-type");
+                if ("image".equals(contentType)) {
                      // 图片消息
-                } else if ("audio".equals(attrs.get("Content-type") {
+                } else if ("audio".equals(contentType)) {
                      // 语音消息
                 } else {
                      // 文本消息
