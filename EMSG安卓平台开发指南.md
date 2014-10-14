@@ -174,11 +174,34 @@ new UploadTaskCallback() {
     @Override
     public void onSuccess(String key) {
         Map<String,String> attrs = new HashMap<String, String>();
-        attrs.put("Content-type", "image");
-        emsgService.send(key, "你好!", attrs);
+        attrs.put("Content-type", "image"); // 设置消息类型为图片
+        emsgService.send("zhangsan", key, attrs);
     }
 }
 
 </pre>
 
+### 发送语音消息
+<pre>
+1,上传语音文件
+和上传图片相同
+
+2,上传成功后,发送链接信息到emsg服务器
+new UploadTaskCallback() {
+
+    /**
+     * 上传成功后回调
+     * 
+     * 
+     */
+    @Override
+    public void onSuccess(String key) {
+        Map<String,String> attrs = new HashMap<String, String>();
+        attrs.put("Content-type", "audio"); // 设置消息类型为语音
+        attrs.put("Content-length", "3");   // 设置语音的长度为3秒
+        emsgService.send("zhangsan", key, attrs);
+    }
+}
+
+</pre>
 
