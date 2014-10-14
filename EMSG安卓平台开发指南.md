@@ -5,12 +5,11 @@ EMSG在认证后,支持发送文本,图片,语音等消息,
 与文本消息不同,图片和语音消息以附件的方式存储,客户端收到消息后根据消息内容去指定的地方取对应文件.
 
 ### 所需jar
-<pre>
-emsg_qiniu.jar
-emsg_sdk.jar
-emsg-tools.jar
-gson-2.2.4.jar
-</pre>
+
+* [emsg_qiniu.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_qiniu.jar)
+* [emsg_sdk.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_sdk.jar)
+* [emsg-tools.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg-tools.jar)
+* [gson-2.2.4.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/gson-2.2.4.jar)
 
 ### 管理连接服务:EmsgService
 在OnCreate方法中对EmsgClient进行初始化:
@@ -332,4 +331,3 @@ EmsgService extends Service {
 
 }
 </pre>
-
