@@ -9,7 +9,7 @@ EMSG在认证后,支持发送文本,图片,语音等消息,
 
 ## 管理连接服务:EmsgService
 在OnCreate方法中对EmsgClient进行初始化:
-IP,端口,设置心跳间隔,消息监听器等
+IP,端口,设置心跳时间间隔,消息监听器等
 
 <pre>
 EmsgService extends Service {
