@@ -203,3 +203,34 @@ public class MyPacketListener implements PacketListener<DefPayload> {
     }
 
 </pre>
+
+
+### 接收消息
+<pre>
+    /** emsg服务消息监听器 */
+    public class MyPacketListener implements PacketListener<DefPayload> {
+
+        .................
+
+        /**
+         * 这里收到消息后，广播给各个控件，分别显示在对话窗口和通知栏
+         */
+        @Override
+        public void processPacket(IPacket<DefPayload> packet) {
+            Map<String, String> attrs = packet.getPayload().getAttrs();
+            if (attrs != null) {
+                if ("image".equals(attrs.get("Content-type") {
+                     // 图片消息
+                } else if ("audio".equals(attrs.get("Content-type") {
+                     // 语音消息
+                } else {
+                     // 文本消息
+                }
+            }
+            String content = packet.getPayload().getContent();
+        }
+	
+    }
+</pre>
+
+### 下载图片
