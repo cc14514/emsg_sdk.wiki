@@ -6,10 +6,10 @@ EMSG在认证后,支持发送文本,图片,语音等消息,
 
 ### 所需jar
 
-* [emsg_qiniu.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_qiniu.jar)
-* [emsg_sdk.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_sdk.jar)
-* [emsg-tools.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg-tools.jar)
-* [gson-2.2.4.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/gson-2.2.4.jar)
+* [emsg_qiniu.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_qiniu.jar?raw=true)
+* [emsg_sdk.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg_sdk.jar?raw=true)
+* [emsg-tools.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/emsg-tools.jar?raw=true)
+* [gson-2.2.4.jar](https://github.com/cc14514/emsg_sdk/tree/master/emsg-sdk-android/libs/gson-2.2.4.jar?raw=true)
 
 ### 管理连接服务:EmsgService
 在OnCreate方法中对EmsgClient进行初始化:
