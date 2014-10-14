@@ -4,10 +4,10 @@ EMSG消息服务需要维护一个与服务器端的一个长连接,可以将长
 EMSG在认证后,支持发送文本,图片,语音等消息,
 与文本消息不同,图片和语音消息以附件的方式存储,客户端收到消息后根据消息内容去指定的地方取对应文件.
 
-### 所需jar
+## 所需jar
 ....
 
-### 管理连接服务:EmsgService
+## 管理连接服务:EmsgService
 在OnCreate方法中对EmsgClient进行初始化:
 IP,端口,设置心跳间隔,消息监听器等
 
@@ -36,7 +36,7 @@ EmsgService extends Service {
 
 </pre>
 
-### 登录认证
+## 登录认证
 
 <pre>
 EmsgService extends Service {
@@ -89,5 +89,96 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 }
 </pre>
 
+
+## 发送消息
+<pre>
+    消息体可以分为两部分:属性集和内容
+
+    属性集为可选,主要用于传输图片,音频等格式信息,此时内容则此图片,音频的链接
+    属性集为自定义,可随意添加,比如:
+    // 可用"Content-type"定义消息类型
+    "Content-type":"text",
+    // 可用"Content-length"定义音频长度
+    "Content-length":"12"
+    // 可用"Image-width"定义图片宽度
+    "Image-width":"120"
+
+    内容为必选,如果为文本消息,内容即为消息内容
+    
+    public class EmsgService extends Service {
+
+        ...........
+
+        /**
+         * 发消息方法，返回消息ID
+         * @param receiver 消息接收者
+         * @param content 消息内容
+         * @param attrs 消息属性集
+         * @return 消息ID
+         */
+        public String send(String receiver,String message, Map<String, String> attrs) throws Exception {
+            to = DataUtil.getFullUid(to);
+            IPacket<DefPayload> packet = new DefPacket(receiver, message, type, server_ack, attrs);
+            String messageId = packet.getEnvelope().getId();
+            client.send(packet);
+            return messageId;
+	}
+
+        ..........
+    }
+</pre>
+
+### 发送文本消息
+<pre>
+    获取emsgService对象后直接调用发送方法即可:
+    emsgService.send("zhangsan", "你好!", null);
+</pre>
+
+### 发送图片消息
+<pre>
+1,上传图片
+可以使用UploadTask类异步上传文件:
+UploadTask uploadTask = new UploadTask(context);
+uploadTask.upload(filename, new UploadTaskCallback() {
+
+    /**
+     * 上传成功后回调
+     * 
+     * 
+     */
+    @Override
+    public void onSuccess(String key) {
+        
+    }
+
+    /**
+     * 上传失败后回调
+     * 
+     * 
+     */
+    @Override
+    public void onFailure() {
+        
+    }
+
+});
+
+2,上传图片成功后,发送链接信息到emsg服务器
+new UploadTaskCallback() {
+
+    /**
+     * 上传成功后回调
+     * 
+     * 
+     */
+    @Override
+    public void onSuccess(String key) {
+        Map<String,String> attrs = new HashMap<String, String>();
+        attrs.put("Content-type", "image");
+        emsgService.send(key, "你好!", attrs);
+    }
+}
+
+</pre>
 
 
