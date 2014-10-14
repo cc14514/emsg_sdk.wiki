@@ -13,27 +13,25 @@ IP,端口,设置心跳时间间隔,消息监听器等
 
 <pre>
 EmsgService extends Service {
-	private EmsgClient client;
-	// emsg 服务主机ip
-	private String ip = "";
-	// emsg 服务端口
-	private int port = 2736;
+    private EmsgClient client;
+    // emsg 服务主机ip
+    private String ip = "";
+    // emsg 服务端口
+    private int port = 2736;
 
-	@Override
-	public void onCreate() {
-		super.onCreate();
-		client = new EmsgClient<DefPayload>(ip, port);
-		receiver = new Receiver();
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        client = new EmsgClient<DefPayload>(ip, port);
+        receiver = new Receiver();
 
-		client.setProvider(new DefProvider());
-		client.setHeartBeat(heart_beat);
-		client.setPacketListener(new MyPacketListener());
-	}
+        client.setProvider(new DefProvider());
+        client.setHeartBeat(heart_beat);
+        client.setPacketListener(new MyPacketListener());
+    }
 
-	......
-
+    ......
 }
-
 </pre>
 
 ### 登录认证
@@ -42,23 +40,22 @@ EmsgService extends Service {
 EmsgService extends Service {
     public void login(String username, String password) {
         // client重新初始化
-	if(!client.isClose()){
-		client.close();
-	}
-	
-	//对于android来说，一个网络操作，必须要放到子线程中，做成异步方式
-	//否则会有异常;
-	new AsyncTask<String, Integer, Void>() {
+        if(!client.isClose()){
+            client.close();
+        }
 
-		@Override
-		protected Void doInBackground(String... params) {
-			try {
-				client.auth(DataUtil.getFullUid(uid), pwd);
-			} catch (Exception e) {
-			}
-			return null;
-			}
-	}.execute("");
+        //对于android来说，一个网络操作，必须要放到子线程中，做成异步方式
+        //否则会有异常;
+        new AsyncTask<String, Integer, Void>() {
+            @Override
+            protected Void doInBackground(String... params) {
+                try {
+                    client.auth(DataUtil.getFullUid(uid), pwd);
+                } catch (Exception e) {
+                }
+                return null;
+            }
+        }.execute("");
     }
 }
 </pre>
@@ -67,28 +64,25 @@ EmsgService extends Service {
 <pre>
 /** emsg服务消息监听器 */
 public class MyPacketListener implements PacketListener<DefPayload> {
-			
-	/**
-	 * 这里收到的登录消息,成功或者失败，可以广播给登录模块
-	 */
-	@Override
-	public void sessionPacket(IPacket<DefPayload> packet) {
-		Intent intent = new Intent();
-		intent.setAction(ACTION_OPEN_SESSION);
-		if ("ok".equals(packet.getEntity().getResult())) {
-			intent.putExtra("success", true);
-			intent.putExtra("entity", "ok");
-		} else {
-			intent.putExtra("success", false);
-			intent.putExtra("entity", packet.getEntity().getReason());
-		}
-		sendBroadcast(intent);
-	}
 
-
+    /**
+     * 这里收到的登录消息,成功或者失败，可以广播给登录模块
+     */
+    @Override
+    public void sessionPacket(IPacket<DefPayload> packet) {
+        Intent intent = new Intent();
+        intent.setAction(ACTION_OPEN_SESSION);
+        if ("ok".equals(packet.getEntity().getResult())) {
+            intent.putExtra("success", true);
+            intent.putExtra("entity", "ok");
+        } else {
+            intent.putExtra("success", false);
+            intent.putExtra("entity", packet.getEntity().getReason());
+        }
+        sendBroadcast(intent);
+    }
 }
 </pre>
-
 
 ### 发送消息
 <pre>
@@ -268,4 +262,3 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 <pre>
 同下载图片
 </pre>
-
