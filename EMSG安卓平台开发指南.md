@@ -245,7 +245,7 @@ public class MyPacketListener implements PacketListener<DefPayload> {
      */
     void download(String key, final String filename, boolean thumbnail, DownloadTaskCallback callback);
 
-    示例:
+    示例下载图片缩略图:
     String key = packet.getPayload().getContent();
     new DownloadTask().download(key, filename, true, new DownloadTaskCallback() {
         /**
@@ -263,3 +263,9 @@ public class MyPacketListener implements PacketListener<DefPayload> {
         }
     });
 </pre>
+
+### 下载语音
+<pre>
+同下载图片
+</pre>
+
