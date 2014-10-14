@@ -288,3 +288,43 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 ｝
 
 </pre>
+
+### 网络连接
+<pre>
+在网络断开后启动自动定时重连功能本身没有问题，但是用在手机移动端就会耗费大量的电能，因此是不可取的，
+可在EmsgService中注册网络状态监听器：
+
+EmsgService extends Service {
+
+    @Override
+    public void onCreate() {
+        .......
+
+        this.registerReceiver(new BroadcastReceiver() {
+
+            @Override
+            public void onReceive(Context arg0, Intent arg1) {
+                ConnectivityManager connectivity = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                NetworkInfo activeNetwork = connectivity.getActiveNetworkInfo();
+                boolean isConnected = (activeNetwork != null && activeNetwork.isConnectedOrConnecting());
+                if (isConnected) {
+                    if (state == CONNECT) {
+                        try {
+                            // 如果网络断开之前的状态为已登录，网络重新连接后，进行登录认证
+                            login(uid, pwd);
+                        } catch (Exception e) {
+                        }
+                    }
+                } else {
+　　　　　　　　　　　　　　　　　　　　// 网络断开后，禁止自动重连
+                    client.close();
+                }
+            }
+        }, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+    }
+
+    ......
+
+}
+</pre>
+
