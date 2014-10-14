@@ -36,4 +36,58 @@ EmsgService extends Service {
 
 </pre>
 
-### 登录
+### 登录认证
+
+<pre>
+EmsgService extends Service {
+    public void login(String username, String password) {
+        // client重新初始化
+	if(!client.isClose()){
+		client.close();
+	}
+	
+	//对于android来说，一个网络操作，必须要放到子线程中，做成异步方式
+	//否则会有异常;
+	new AsyncTask<String, Integer, Void>() {
+
+		@Override
+		protected Void doInBackground(String... params) {
+			try {
+				client.auth(DataUtil.getFullUid(uid), pwd);
+			} catch (Exception e) {
+			}
+			return null;
+			}
+	}.execute("");
+    }
+}
+</pre>
+
+登录成功或者失败结果以emsg消息的方式进行通知:
+<pre>
+/** emsg服务消息监听器 */
+public class MyPacketListener implements PacketListener<DefPayload> {
+			
+	/**
+	 * 这里收到的登录消息,成功或者失败，可以广播给登录模块
+	 */
+	@Override
+	public void sessionPacket(IPacket<DefPayload> packet) {
+		Intent intent = new Intent();
+		intent.setAction(ACTION_OPEN_SESSION);
+		if ("ok".equals(packet.getEntity().getResult())) {
+			intent.putExtra("success", true);
+			intent.putExtra("entity", "ok");
+		} else {
+			intent.putExtra("success", false);
+			intent.putExtra("entity", packet.getEntity().getReason());
+		}
+		sendBroadcast(intent);
+	}
+
+
+}
+</pre>
+
+
+
