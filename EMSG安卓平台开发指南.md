@@ -10,7 +10,6 @@ emsg_qiniu.jar
 emsg_sdk.jar
 emsg-tools.jar
 gson-2.2.4.jar
-sdk-6.1.0.jar
 </pre>
 
 ### 管理连接服务:EmsgService
