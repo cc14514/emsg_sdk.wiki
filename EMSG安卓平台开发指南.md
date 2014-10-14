@@ -1,13 +1,13 @@
-# 总览
+### 总览
 EMSG消息服务需要维护一个与服务器端的一个长连接,可以将长连接放在安卓服务(service)中管理,
 且可以在应用退出后保持与服务器端的连接.
 EMSG在认证后,支持发送文本,图片,语音等消息,
 与文本消息不同,图片和语音消息以附件的方式存储,客户端收到消息后根据消息内容去指定的地方取对应文件.
 
-## 所需jar
+### 所需jar
 ....
 
-## 管理连接服务:EmsgService
+### 管理连接服务:EmsgService
 在OnCreate方法中对EmsgClient进行初始化:
 IP,端口,设置心跳时间间隔,消息监听器等
 
@@ -36,7 +36,7 @@ EmsgService extends Service {
 
 </pre>
 
-## 登录认证
+### 登录认证
 
 <pre>
 EmsgService extends Service {
@@ -90,7 +90,7 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 </pre>
 
 
-## 发送消息
+### 发送消息
 <pre>
     消息体可以分为两部分:属性集和内容
 
@@ -128,15 +128,15 @@ public class MyPacketListener implements PacketListener<DefPayload> {
     }
 </pre>
 
-### 发送文本消息
+* 发送文本消息
 <pre>
     获取emsgService对象后直接调用发送方法即可:
     emsgService.send("zhangsan", "你好!", null);
 </pre>
 
-### 发送图片消息
+* 发送图片消息
 <pre>
-1,上传图片
+1. 上传图片
 可以使用UploadTask类异步上传文件:
 UploadTask uploadTask = new UploadTask(context);
 uploadTask.upload(filename, new UploadTaskCallback() {
@@ -163,7 +163,7 @@ uploadTask.upload(filename, new UploadTaskCallback() {
 
 });
 
-2,上传图片成功后,发送链接信息到emsg服务器
+2. 上传图片成功后,发送链接信息到emsg服务器
 new UploadTaskCallback() {
 
     /**
@@ -181,12 +181,12 @@ new UploadTaskCallback() {
 
 </pre>
 
-### 发送语音消息
+* 发送语音消息
 <pre>
-1,上传语音文件
+1. 上传语音文件
 和上传图片相同
 
-2,上传成功后,发送链接信息到emsg服务器
+2. 上传成功后,发送链接信息到emsg服务器
 new UploadTaskCallback() {
 
     /**
