@@ -137,29 +137,28 @@ public class MyPacketListener implements PacketListener<DefPayload> {
 ### 发送图片消息
 1,上传图片
 <pre>
-可以使用UploadTask类异步上传文件:
-UploadTask uploadTask = new UploadTask(context);
-uploadTask.upload(filename, new UploadTaskCallback() {
+    可以使用UploadTask类异步上传文件:
+    UploadTask uploadTask = new UploadTask(context);
+    uploadTask.upload(filename, new UploadTaskCallback() {
+        /**
+         * 上传成功后回调
+         * 
+         * 
+         */
+        @Override
+        public void onSuccess(String key) {
+        }
 
-    /**
-     * 上传成功后回调
-     * 
-     * 
-     */
-    @Override
-    public void onSuccess(String key) {
-    }
+        /**
+         * 上传失败后回调
+         * 
+         * 
+         */
+        @Override
+        public void onFailure() {
+        }
 
-    /**
-     * 上传失败后回调
-     * 
-     * 
-     */
-    @Override
-    public void onFailure() {
-    }
-
-});
+    });
 </pre>
 
 2,上传图片成功后,发送链接信息到emsg服务器
@@ -178,7 +177,6 @@ uploadTask.upload(filename, new UploadTaskCallback() {
             emsgService.send("zhangsan", key, attrs);
         }
     }
-
 </pre>
 
 ### 发送语音消息
@@ -188,7 +186,6 @@ uploadTask.upload(filename, new UploadTaskCallback() {
 </pre>
 2,上传成功后,发送链接信息到emsg服务器
 <pre>
-
     new UploadTaskCallback() {
 
         /**
