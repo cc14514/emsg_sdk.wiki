@@ -1,22 +1,20 @@
 <pre>
 
-/**
- * DemoApplication 名称可根据项目具体情况修改 ，但是不要忘记在AndroidManifest.xml 的<applicaion>
- * 节点下注册android:name=""
- */
-public class DemoApplication extends Application {
-    EmsgClient mEmsgClient;
+        // 服务器主机地址
+        String host = "222.128.11.38";
+        // 服务器主机端口
+        int port = 4222;
 
-    @Override
-    public void onCreate() {
-        super.onCreate();
-        // 初始化消息服务引擎
-        mEmsgClient = EmsgClient.getInstance();
-        mEmsgClient.init(this);
-    }
+        EmsgClient<DefPayload> emsgClient = new EmsgClient<DefPayload>(host, port);
+        emsgClient.setProvider(new DefProvider());
 
-    public EmsgClient getEmsgClient() {
-        return mEmsgClient;
-    }
+        // 客户端心跳间隔时间
+        emsgClient.setHeartBeat(1000 * 10);
+        // 客户端接收消息监听器
+        emsgClient.setPacketListener(new PacketListener<DefPayload>() {
 
+            @Override
+            public void processPacket(IPacket<DefPayload> packet) {
+            }
+        });
 </pre>
