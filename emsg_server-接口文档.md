@@ -345,3 +345,38 @@
   "entity":reason/exception
 }
 </code></pre>
+
+
+
+
+**6 判断用户是否在线**
+<p>判断指定用户当前是否在线</p>
+<p></p>
+<pre><code>
+注意：输入参数中，是两种认证方式，如果都传则以 domain+license 方式优先，
+{
+  "sn":"121212",
+  "service":"emsg_session",
+  "method":"is_online",
+  "params":{
+    "domain":"test.com",
+    "license":"123456",
+    "uid":"userb"
+  }
+}
+
+输出参数：
+成功：
+{
+  "sn":"121212",
+  "success":true,
+  "entity":true 表示在线 / false 表示不在线 
+}
+
+失败：
+{
+  "sn":"121212",
+  "success":"false",
+  "entity":reason/exception
+}
+</code></pre>
