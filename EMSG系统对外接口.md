@@ -398,7 +398,7 @@
   "sn":"121212",
   "service":"emsg_config_domain",
   "method":"load_domains",
-  "params":{[
+  "params":{"domainList":[
     "google.com",
     "baidu.com"
   ]}
