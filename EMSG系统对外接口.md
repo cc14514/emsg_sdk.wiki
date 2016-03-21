@@ -26,7 +26,7 @@
 * sn: <font color='red' >请求流水号，要求全局唯一，建议使用 UUID，用来对应联调的日志；</font>
 * params: 供业务方法使用的参数，具体参数内容，参考具体的接口说明；
 
-**<p>返回值说明：**
+** 返回值说明：**
 
 统一格式的返回，其中 success 标识请求是否成功，返回 true 则 entity 为 object，object 格式由具体的接口定义
 返回 false 则表示请求异常，其中 entity 为 exception 信息
