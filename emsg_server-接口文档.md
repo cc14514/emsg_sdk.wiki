@@ -62,6 +62,7 @@
       "to": "a3@test.com"
     },
     "payload": {
+      "attrs":{"messageType":"text"},
       "content": "hi all"
     },
     "vsn": "0.0.1"
